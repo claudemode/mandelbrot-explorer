@@ -222,11 +222,17 @@ contains
   ! コマンドの数字を読む。読めない値や、ありえない値なら、理由を表示して止める。
   subroutine read_args()
     integer :: k
+    integer(int64) :: rowb, total
     do k = 1, min(7, command_argument_count())
       call read_one(k)
     end do
     if (w < 1 .or. h < 1) call fail('幅と高さは 1 以上の整数にしてください')
-    if (real(w, wp) * real(h, wp) * 3.0_wp > 2.0e9_wp) &
+    ! BMPファイル全体の大きさ (行の余白とヘッダーも含む) を、
+    ! あふれない広い整数で計算して確かめる
+    rowb  = 3_int64 * int(w, int64)
+    rowb  = rowb + mod(4_int64 - mod(rowb, 4_int64), 4_int64)
+    total = 54_int64 + rowb * int(h, int64)
+    if (total > int(huge(0_int32), int64)) &
       call fail('画像が大きすぎます (BMPに保存できる大きさをこえます)')
     if (maxit < 1) call fail('最大回数は 1 以上の整数にしてください')
     if (.not. (span > 0.0_wp .and. span < huge(span))) call fail('表示はばは 0 より大きい数にしてください')
@@ -239,8 +245,21 @@ contains
     integer, intent(in) :: k
     character(len=64) :: a
     character(len=200) :: msg
-    integer :: ios
-    call get_command_argument(k, a)
+    integer :: ios, alen
+    call get_command_argument(k, a, alen)
+    ! 長すぎる値・数に使わない文字(「,」や空白など)がまざった値は、読む前にはねる
+    ios = 0
+    if (alen < 1 .or. alen > len(a)) then
+      ios = 1
+    else if (k <= 3 .or. k == 7) then
+      if (verify(a(1:alen), '0123456789+-') /= 0) ios = 1          ! 整数 (幅・高さ・最大回数・内側を省く)
+    else
+      if (verify(a(1:alen), '0123456789+-.eEdD') /= 0) ios = 1     ! 小数 (表示はば・中心x・中心y)
+    end if
+    if (ios /= 0) then
+      write(msg, '(i0,a,a,a)') k, ' 番目の値「', a(1:min(alen, len(a))), '」を数として読めません'
+      call fail(trim(msg))
+    end if
     select case (k)
     case (1); read(a, *, iostat=ios) w
     case (2); read(a, *, iostat=ios) h
