@@ -1,8 +1,8 @@
 # mandelbrot-explorer
 
-「にゃんこ工房」のブログで公開している **マンデルブロ・エクスプローラー** の、フォートラン版の計算プログラムです。
+「NYANOVA（ニャノヴァ）」のブログで公開している **マンデルブロ・エクスプローラー** の、フォートラン版の計算プログラムです。
 
-The Fortran version of **Mandelbrot Explorer**, published on the blog “Nyanko Koubou”.
+The Fortran version of **Mandelbrot Explorer**, published on the blog “NYANOVA”.
 
 - 日本語の記事 / Japanese article: https://nyankokoubou.blogspot.com/2026/11/mandelbrot-explorer.html
 - English article: https://nyankokoubou.blogspot.com/2026/11/mandelbrot-explorer-en.html
@@ -51,7 +51,7 @@ nvfortran -O3 -stdpar=gpu -gpu=managed,nofma mandelbrot_gpu.f90 -o mandel_check
 
 - 個人での利用(読む・コンパイルする・動かす・勉強に使う)は自由です。 / Personal use (reading, compiling, running, studying) is free.
 - 無断での再配布(他のサイトへのアップロード、配布物への同梱などを含む)、自分が作ったものとしての公開、許可のない販売は禁止します。 / Redistribution without permission (including uploading to other sites or bundling), publishing it as your own work, and selling it without permission are prohibited.
-- 引用するときは、ブログ「にゃんこ工房」の名前とURLを書いてください。 / When quoting, please credit the blog “にゃんこ工房” (https://nyankokoubou.blogspot.com/).
+- 引用するときは、ブログ「NYANOVA（ニャノヴァ）」の名前とURLを書いてください。 / When quoting, please credit the blog “NYANOVA” (https://nyankokoubou.blogspot.com/).
 - 動作や結果の正確さは保証しません。ご自身の判断でお使いください。 / No warranty is given. Use at your own risk.
 
 くわしくは / Details: https://nyankokoubou.blogspot.com/p/httpsnyankokoubou.html
